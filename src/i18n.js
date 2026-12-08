@@ -18,9 +18,9 @@ export const TXT = {
     nota: 'Este convite é pessoal e intransmissível. Confirme a sua participação até ao dia do evento.',
     sobreTitulo: 'Sobre a Conferência',
     sobre1:
-      'Em diferentes sectores da economia e em diferentes pontos do país existe uma geração de jovens que deixou de esperar pelas condições ideais para começar. São jovens que transformam ideias em negócios, conhecimento em soluções, oportunidades em empresas e desafios em novas formas de criar valor.',
+      'Em diferentes sectores da economia e em diferentes pontos do país, existe uma geração de jovens que deixou de esperar pelas condições ideais para começar. São jovens que transformam ideias em negócios, conhecimento em soluções, oportunidades em empresas e desafios em novas formas de criar valor.',
     sobre2:
-      'Inspirada pelo lema do mandato “Por Uma ANJE Nossa: Mãos-à-obra”, a 12ª edição dá visibilidade, reconhecimento e escala aos resultados já alcançados pela juventude moçambicana, ligando jovens a parceiros, investidores e novas oportunidades.',
+      'Inspirada pelo lema do mandato “Por Uma ANJE Nossa: Mãos-à-obra”, a 12.ª edição dá visibilidade, reconhecimento e escala aos resultados já alcançados pela juventude moçambicana, ligando jovens a parceiros, investidores e novas oportunidades.',
     sobreDestaque: 'Não somos a geração do “um dia”. Somos a geração do “já”.',
     stat1: 'Participantes',
     stat1d: 'Jovens empreendedores, startups, parceiros e decisores de todo o país.',
