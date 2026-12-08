@@ -32,6 +32,9 @@ const REDES = {
   linkedin: '',
   whatsapp: 'https://wa.me/258843366993',
 }
+// Logótipo Limïntso (branco). Para não depender de outro site, copie o ficheiro
+// para public/limintso-branco.webp e troque o endereço por '/limintso-branco.webp'.
+const LIMINTSO_LOGO = 'https://bluesummer.limintso.vip/img/limintso-branco.webp'
 const soDigitos = (n) => n.replace(/\D/g, '')
 
 const T = {
@@ -109,6 +112,7 @@ const T = {
     fechar: 'Fechar',
     obrigadoSim: 'Presença confirmada! Esperamos por si no dia 14 de Dezembro.',
     obrigadoNao: 'Obrigado por nos informar. Sentiremos a sua falta.',
+    pessoal: 'Convite pessoal e intransmissível',
     footDesc: 'A Associação Nacional de Jovens Empresários (ANJE). Por Uma ANJE Nossa: Mãos-à-obra!',
     redes: 'Redes sociais',
     contactos: 'Contactos',
@@ -189,6 +193,7 @@ const T = {
     fechar: 'Close',
     obrigadoSim: 'Attendance confirmed! We look forward to seeing you on 14 December.',
     obrigadoNao: 'Thank you for letting us know. You will be missed.',
+    pessoal: 'Personal and non-transferable invitation',
     footDesc: 'The National Association of Young Entrepreneurs (ANJE). Por Uma ANJE Nossa: Mãos-à-obra!',
     redes: 'Social media',
     contactos: 'Contacts',
@@ -264,6 +269,12 @@ function baixarICS() {
   const a = Object.assign(document.createElement('a'), { href: url, download: 'ANJE-12-Conferencia.ics' })
   document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+function LimintsoLogo() {
+  const [falhou, setFalhou] = useState(false)
+  if (falhou) return <p className="foot__wordmark">LIMÏNTSO<small>WEB-CONVITES</small></p>
+  return <img className="foot__llogo" src={LIMINTSO_LOGO} alt="Limïntso Web-Convites" onError={() => setFalhou(true)} />
 }
 
 /* ------------------------------------------------------------------ */
@@ -508,35 +519,35 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <div className="foot__in">
+        <div className="foot__top">
           <div className="foot__brand">
             <img src={anjeLogo} alt="ANJE – Associação Nacional de Jovens Empresários" />
             <p className="foot__desc">{t.footDesc}</p>
-            <a className="foot__site" href={CONTACTOS.site} target="_blank" rel="noopener noreferrer">
-              <Icon d={I.globe} size={20} />anje.org.mz
-            </a>
-            <p className="foot__label">{t.redes}</p>
+          </div>
+          <div className="foot__right">
+            <ul className="foot__contacts">
+              <li><Icon d={I.phone} size={18} /><a href={`tel:+${soDigitos(CONTACTOS.telefone)}`}>{CONTACTOS.telefone}</a></li>
+              <li><Icon d={I.wa} size={18} /><a href={`https://wa.me/${soDigitos(CONTACTOS.whatsappAlt)}`} target="_blank" rel="noopener noreferrer">{CONTACTOS.whatsappAlt}</a></li>
+              <li><Icon d={I.globe} size={18} /><a href={CONTACTOS.site} target="_blank" rel="noopener noreferrer">anje.org.mz</a></li>
+            </ul>
             <div className="foot__social">
               {[['facebook', I.fb, 'Facebook'], ['instagram', I.ig, 'Instagram'], ['linkedin', I.li, 'LinkedIn'], ['whatsapp', I.wa, 'WhatsApp']].map(([k, ic, nome]) =>
                 REDES[k] ? (
-                  <a key={k} href={REDES[k]} target="_blank" rel="noopener noreferrer" aria-label={nome}><Icon d={ic} size={20} /></a>
+                  <a key={k} href={REDES[k]} target="_blank" rel="noopener noreferrer" aria-label={nome}><Icon d={ic} size={18} /></a>
                 ) : (
-                  <span key={k} aria-label={nome}><Icon d={ic} size={20} /></span>
+                  <span key={k} aria-label={nome}><Icon d={ic} size={18} /></span>
                 ),
               )}
             </div>
           </div>
-          <div className="foot__contacts">
-            <p className="foot__title">{t.contactos}</p>
-            <ul>
-              <li><Icon d={I.phone} size={20} /><a href={`tel:+${soDigitos(CONTACTOS.telefone)}`}>{CONTACTOS.telefone}</a></li>
-              <li><Icon d={I.wa} size={20} /><a href={`https://wa.me/${soDigitos(CONTACTOS.whatsapp)}`} target="_blank" rel="noopener noreferrer">{CONTACTOS.whatsapp} ({t.whats})</a></li>
-              <li><Icon d={I.wa} size={20} /><a href={`https://wa.me/${soDigitos(CONTACTOS.whatsappAlt)}`} target="_blank" rel="noopener noreferrer">{CONTACTOS.whatsappAlt} ({t.whatsAlt})</a></li>
-              <li><Icon d={I.pin} size={20} /><span>{EVENTO.cidade}</span></li>
-            </ul>
-          </div>
         </div>
-        <p className="foot__by">{t.by} <b>LIMINTSO</b> <small>WEB-CONVITES</small></p>
+
+        <div className="foot__limintso">
+          <LimintsoLogo />
+          <p className="foot__by">{t.by} <b>Limïntso</b></p>
+        </div>
+
+        <p className="foot__copy">© 2026 ANJE – Associação Nacional de Jovens Empresários · {t.pessoal}</p>
       </footer>
 
       {rsvp && <RSVP t={t} nome={nome} onClose={() => setRsvp(false)} />}
