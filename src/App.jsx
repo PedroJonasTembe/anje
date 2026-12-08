@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import anjeLogo from './assets/anje-logo.png'
 import hero from './assets/hero.jpeg'
+import limintsoLogo from './assets/limintso-branco.webp'
+
+// Página da Limïntso (logótipo e assinatura no rodapé)
+const LIMINTSO_URL = 'https://rsvp.limintso.com/'
 
 // Logótipos dos parceiros (ordem do documento)
 const parceiros = Object.values(
@@ -32,9 +36,6 @@ const REDES = {
   linkedin: '',
   whatsapp: 'https://wa.me/258843366993',
 }
-// Logótipo Limïntso (branco). Para não depender de outro site, copie o ficheiro
-// para public/limintso-branco.webp e troque o endereço por '/limintso-branco.webp'.
-const LIMINTSO_LOGO = 'https://bluesummer.limintso.vip/img/limintso-branco.webp'
 const soDigitos = (n) => n.replace(/\D/g, '')
 
 const T = {
@@ -272,9 +273,7 @@ function baixarICS() {
 }
 
 function LimintsoLogo() {
-  const [falhou, setFalhou] = useState(false)
-  if (falhou) return <p className="foot__wordmark">LIMÏNTSO<small>WEB-CONVITES</small></p>
-  return <img className="foot__llogo" src={LIMINTSO_LOGO} alt="Limïntso Web-Convites" onError={() => setFalhou(true)} />
+  return <img className="foot__llogo" src={limintsoLogo} alt="Limïntso Web-Convites" />
 }
 
 /* ------------------------------------------------------------------ */
@@ -296,7 +295,7 @@ function Splash({ t, onOpen, closing }) {
           <span className="openbtn__arrow"><Icon d={I.arrow} size={20} /></span>
         </button>
         <p className="splash__sub">{t.splashSub}</p>
-        <p className="by">{t.by} <b>LIMINTSO</b> <small>WEB-CONVITES</small></p>
+        <p className="by">{t.by} <a href={LIMINTSO_URL} target="_blank" rel="noopener noreferrer"><b>LIMINTSO</b> <small>WEB-CONVITES</small></a></p>
       </div>
     </div>
   )
@@ -544,7 +543,7 @@ export default function App() {
 
         <div className="foot__limintso">
           <LimintsoLogo />
-          <p className="foot__by">{t.by} <b>Limïntso</b></p>
+          <p className="foot__by">{t.by} <a href={LIMINTSO_URL} target="_blank" rel="noopener noreferrer"><b>Limïntso</b></a></p>
         </div>
 
         <p className="foot__copy">© 2026 ANJE – Associação Nacional de Jovens Empresários · {t.pessoal}</p>
