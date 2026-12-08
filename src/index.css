@@ -258,8 +258,25 @@ main > .wrap, .partners { margin-top: 28px; }
 .cta p { opacity: .88; max-width: 440px; }
 .cta .btn { margin-top: 8px; }
 .cta small { opacity: .7; font-size: 13px; letter-spacing: .05em; }
-.foot { display: grid; justify-items: center; gap: 12px; padding: 26px 20px 36px; border-top: 1px solid var(--border); }
-.foot img { height: 44px; width: auto; }
+/* Rodapé */
+.foot { background: #3d1b1b; color: rgba(255, 255, 255, .82); padding: 48px 24px 26px; }
+.foot__in { width: min(1160px, 100%); margin-inline: auto; display: grid; gap: 38px; }
+.foot__brand img { height: 66px; width: auto; filter: brightness(0) invert(1); margin-bottom: 18px; }
+.foot__desc { font-size: 16px; line-height: 1.75; max-width: 560px; }
+.foot__site { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: #f5c451; font-weight: 600; font-size: 17px; }
+.foot__site:hover { text-decoration: underline; }
+.foot__label { margin: 30px 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.foot__social { display: flex; gap: 12px; }
+.foot__social > * { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; transition: background .2s; }
+.foot__social a:hover { background: var(--primary); }
+.foot__title { font-weight: 800; font-size: 16px; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+.foot__contacts ul { list-style: none; display: grid; gap: 14px; }
+.foot__contacts li { display: flex; align-items: center; gap: 16px; font-size: 16.5px; }
+.foot__contacts li svg { color: #f5c451; flex: none; }
+.foot__contacts a:hover { color: #fff; text-decoration: underline; }
+.foot__by { width: min(1160px, 100%); margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+.foot__by b { color: #fff; letter-spacing: .2em; }
+.foot__by small { font-size: 9px; }
 
 /* ---------- Modal RSVP ---------- */
 .modal {
@@ -338,7 +355,7 @@ main > .wrap, .partners { margin-top: 28px; }
   .card--convite .btn--full { width: auto; min-width: 340px; }
   .note { grid-area: note; margin-bottom: 0; border-radius: 18px; }
   .card--detalhes {
-    grid-area: detalhes; position: sticky; top: 104px; margin: 0;
+    grid-area: detalhes; margin: 0;
     background: var(--accent); border-color: var(--secondary); border-radius: 28px; padding: 34px;
   }
 
@@ -392,14 +409,9 @@ main > .wrap, .partners { margin-top: 28px; }
   .cta p { font-size: 18px; max-width: 560px; }
   .cta .btn { padding: 16px 30px; font-size: 17px; border-radius: 999px; }
 
-  /* Rodapé vinho */
-  .foot { background: linear-gradient(160deg, #5a1112, var(--primary)); border: 0; padding: 46px 40px; }
-  .foot__in { width: min(1160px, 100%); margin-inline: auto; display: flex; justify-content: space-between; align-items: center; }
-  .foot img { height: 52px; filter: brightness(0) invert(1); }
-  .foot .by, .foot .by b { color: rgba(255, 255, 255, .85); }
-}
-@media (max-width: 959px) {
-  .foot__in { display: grid; justify-items: center; gap: 12px; }
+  /* Rodapé: marca à esquerda, contactos à direita */
+  .foot { padding: 80px 40px 30px; }
+  .foot__in { grid-template-columns: 1fr auto; align-items: start; gap: 60px; }
 }
 
 @media (max-width: 480px) {

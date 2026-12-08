@@ -18,6 +18,22 @@ const EVENTO = {
   cidade: 'Maputo, Moçambique',
 }
 
+/* Rodapé — contactos e redes sociais da ANJE */
+const CONTACTOS = {
+  site: 'https://anje.org.mz/',
+  telefone: '+258 84 336 6993',
+  whatsapp: '+258 84 336 6993',
+  whatsappAlt: '+258 84 019 5358',
+}
+// Coloque aqui os links das páginas da ANJE. Se ficar vazio, o ícone aparece sem link.
+const REDES = {
+  facebook: '',
+  instagram: '',
+  linkedin: '',
+  whatsapp: 'https://wa.me/258843366993',
+}
+const soDigitos = (n) => n.replace(/\D/g, '')
+
 const T = {
   pt: {
     splashTag: 'Convite',
@@ -93,6 +109,11 @@ const T = {
     fechar: 'Fechar',
     obrigadoSim: 'Presença confirmada! Esperamos por si no dia 14 de Dezembro.',
     obrigadoNao: 'Obrigado por nos informar. Sentiremos a sua falta.',
+    footDesc: 'A Associação Nacional de Jovens Empresários (ANJE). Por Uma ANJE Nossa: Mãos-à-obra!',
+    redes: 'Redes sociais',
+    contactos: 'Contactos',
+    whats: 'WhatsApp',
+    whatsAlt: 'WhatsApp alternativo',
   },
   en: {
     splashTag: 'Invitation',
@@ -168,6 +189,11 @@ const T = {
     fechar: 'Close',
     obrigadoSim: 'Attendance confirmed! We look forward to seeing you on 14 December.',
     obrigadoNao: 'Thank you for letting us know. You will be missed.',
+    footDesc: 'The National Association of Young Entrepreneurs (ANJE). Por Uma ANJE Nossa: Mãos-à-obra!',
+    redes: 'Social media',
+    contactos: 'Contacts',
+    whats: 'WhatsApp',
+    whatsAlt: 'alternative WhatsApp',
   },
 }
 
@@ -179,6 +205,12 @@ const Icon = ({ d, size = 22 }) => (
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 )
 const I = {
+  phone: <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+  wa: <><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></>,
+  fb: <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z" />,
+  ig: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>,
+  li: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
   cal: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
@@ -477,9 +509,34 @@ export default function App() {
 
       <footer className="foot">
         <div className="foot__in">
-        <img src={anjeLogo} alt="ANJE" />
-        <p className="by by--dark">{t.by} <b>LIMINTSO</b> <small>WEB-CONVITES</small></p>
+          <div className="foot__brand">
+            <img src={anjeLogo} alt="ANJE – Associação Nacional de Jovens Empresários" />
+            <p className="foot__desc">{t.footDesc}</p>
+            <a className="foot__site" href={CONTACTOS.site} target="_blank" rel="noopener noreferrer">
+              <Icon d={I.globe} size={20} />anje.org.mz
+            </a>
+            <p className="foot__label">{t.redes}</p>
+            <div className="foot__social">
+              {[['facebook', I.fb, 'Facebook'], ['instagram', I.ig, 'Instagram'], ['linkedin', I.li, 'LinkedIn'], ['whatsapp', I.wa, 'WhatsApp']].map(([k, ic, nome]) =>
+                REDES[k] ? (
+                  <a key={k} href={REDES[k]} target="_blank" rel="noopener noreferrer" aria-label={nome}><Icon d={ic} size={20} /></a>
+                ) : (
+                  <span key={k} aria-label={nome}><Icon d={ic} size={20} /></span>
+                ),
+              )}
+            </div>
+          </div>
+          <div className="foot__contacts">
+            <p className="foot__title">{t.contactos}</p>
+            <ul>
+              <li><Icon d={I.phone} size={20} /><a href={`tel:+${soDigitos(CONTACTOS.telefone)}`}>{CONTACTOS.telefone}</a></li>
+              <li><Icon d={I.wa} size={20} /><a href={`https://wa.me/${soDigitos(CONTACTOS.whatsapp)}`} target="_blank" rel="noopener noreferrer">{CONTACTOS.whatsapp} ({t.whats})</a></li>
+              <li><Icon d={I.wa} size={20} /><a href={`https://wa.me/${soDigitos(CONTACTOS.whatsappAlt)}`} target="_blank" rel="noopener noreferrer">{CONTACTOS.whatsappAlt} ({t.whatsAlt})</a></li>
+              <li><Icon d={I.pin} size={20} /><span>{EVENTO.cidade}</span></li>
+            </ul>
+          </div>
         </div>
+        <p className="foot__by">{t.by} <b>LIMINTSO</b> <small>WEB-CONVITES</small></p>
       </footer>
 
       {rsvp && <RSVP t={t} nome={nome} onClose={() => setRsvp(false)} />}
