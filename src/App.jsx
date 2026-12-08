@@ -350,26 +350,30 @@ export default function App() {
       {stage !== 'open' && <Splash t={t} onOpen={abrir} closing={stage === 'closing'} />}
 
       <header className="top">
+        <div className="top__in">
         <img src={anjeLogo} alt="ANJE" className="top__logo" />
         <div className="lang" role="group" aria-label="Idioma / Language">
           {['pt', 'en'].map((l) => (
             <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
           ))}
         </div>
+        </div>
       </header>
 
       <main>
         {/* HERO — imagem oficial, sem alterações */}
         <section className="hero">
+          <div className="hero__frame">
           <img src={hero} alt="12ª Conferência Nacional de Empreendedorismo — Geração que Faz Moçambique Acontecer: A Era do Jovem de Resultados" className="hero__img" />
+          </div>
           <div className="hero__meta">
             <p><span className="pill">{t.splashTag}</span> {t.exclusivo}</p>
             <p className="hero__date">{t.dataCurta}</p>
           </div>
         </section>
 
-        <div className="wrap">
-          <Reveal className="card">
+        <div className="wrap wrap--wide main-grid">
+          <Reveal className="card card--convite">
             <h2 className="card__h"><Icon d={I.mail} />{t.conviteTitulo}</h2>
             <p className="saud">{t.saudacao(nome)}</p>
             <p className="body">{t.corpo1}</p>
@@ -383,17 +387,21 @@ export default function App() {
           <div className="note"><Icon d={I.info} size={20} /><p>{t.nota}</p></div>
 
           <Reveal className="about">
-            <h2 className="sec__h">{t.sobreTitulo}</h2>
-            <p className="body">{t.sobre1}</p>
-            <p className="body">{t.sobre2}</p>
+            <div className="about__text">
+              <h2 className="sec__h">{t.sobreTitulo}</h2>
+              <p className="body">{t.sobre1}</p>
+              <p className="body">{t.sobre2}</p>
+            </div>
+            <div className="about__side">
             <p className="quote">{t.sobreDestaque}</p>
             <div className="stats">
               <div className="stat"><strong>1500</strong><b>{t.stat1}</b><span>{t.stat1d}</span></div>
               <div className="stat stat--alt"><strong>12ª</strong><b>{t.stat2}</b><span>{t.stat2d}</span></div>
             </div>
+            </div>
           </Reveal>
 
-          <Reveal className="card">
+          <Reveal className="card card--detalhes">
             <h2 className="card__h"><Icon d={I.info} />{t.detalhes}</h2>
             <ul className="details">
               <li><Icon d={I.cal} /><div><small>{t.data}</small><b>{t.dataLonga}</b></div></li>
@@ -426,7 +434,7 @@ export default function App() {
         </div>
 
         <Reveal className="partners">
-          <div className="wrap">
+          <div className="wrap wrap--wide partners__head">
             <h2 className="sec__h">{t.parceirosTitulo}</h2>
             <p className="sec__sub">{t.parceirosSub}</p>
           </div>
@@ -441,11 +449,19 @@ export default function App() {
           </div>
         </Reveal>
 
-        <div className="wrap">
-          <Reveal>
-            <h2 className="sec__h">{t.faqTitulo}</h2>
-            <p className="sec__sub">{t.faqSub}</p>
-            <Faq items={t.faq} />
+        <div className="wrap wrap--wide">
+          <Reveal className="faq-sec">
+            <div className="faq-sec__head">
+              <h2 className="sec__h">{t.faqTitulo}</h2>
+              <p className="sec__sub">{t.faqSub}</p>
+            </div>
+            <div className="faq-sec__grid">
+              <Faq items={t.faq} />
+              <div className="faq-sec__art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="88" height="88" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.5l2.4 1.6 2.9-.2 1.2 2.6 2.6 1.2-.2 2.9 1.6 2.4-1.6 2.4.2 2.9-2.6 1.2-1.2 2.6-2.9-.2L12 21.5l-2.4-1.6-2.9.2-1.2-2.6-2.6-1.2.2-2.9L1.5 12l1.6-2.4-.2-2.9 2.6-1.2 1.2-2.6 2.9.2z"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 16.6h.01"/></svg>
+                <div className="flagbar"><i /><i /><i /><i /></div>
+              </div>
+            </div>
           </Reveal>
 
           <Reveal className="cta">
@@ -460,8 +476,10 @@ export default function App() {
       </main>
 
       <footer className="foot">
+        <div className="foot__in">
         <img src={anjeLogo} alt="ANJE" />
         <p className="by by--dark">{t.by} <b>LIMINTSO</b> <small>WEB-CONVITES</small></p>
+        </div>
       </footer>
 
       {rsvp && <RSVP t={t} nome={nome} onClose={() => setRsvp(false)} />}
