@@ -210,19 +210,31 @@ main > .wrap, .partners { margin-top: 28px; }
 
 /* ---------- Parceiros ---------- */
 .partners { padding: 44px 0 50px; }
-.marquee {
-  overflow: hidden; padding: 6px 0;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-          mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+.marquee { position: relative; overflow: hidden; padding: 6px 0; }
+/* Desvanecimento nas pontas (sem mask, que falha no Safari/iPhone) */
+.marquee::before, .marquee::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 2; pointer-events: none;
 }
-.marquee__track { display: flex; gap: 18px; width: max-content; animation: slide 42s linear infinite; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--background), transparent); }
+.marquee::after { right: 0; background: linear-gradient(-90deg, var(--background), transparent); }
+.marquee__track {
+  display: flex; gap: 16px; width: max-content;
+  animation: slide 40s linear infinite; will-change: transform;
+}
 .marquee:hover .marquee__track { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(calc(-50% - 9px)); } }
+@keyframes slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-50% - 8px), 0, 0); } }
+
+/* Cada logótipo preenche a caixa sem sair dela */
 .logo {
-  width: 170px; height: 110px; flex: none; background: #fff; border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 1.2); display: grid; place-items: center; padding: 14px;
+  position: relative; flex: none; width: 150px; height: 100px;
+  background: #fff; border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.2); overflow: hidden;
 }
-.logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo img {
+  position: absolute; inset: 8px;
+  width: calc(100% - 16px); height: calc(100% - 16px);
+  max-width: none; object-fit: contain; object-position: center;
+}
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; gap: 10px; margin-bottom: 44px; }
